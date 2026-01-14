@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endtime Believers Campus Fellowship (UMaT)</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --secondary: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gold: #fbbf24;
+            --mtn: #ffcc00;
+            --telecel: #00a859;
+            --pending: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.95)),
+                        url('https://images.unsplash.com/photo-1541692641319-981cc79ee10a?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+            position: relative;
+        }
+
+        /* Admin Button */
+        .admin-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .admin-btn-small {
+            background: linear-gradient(135deg, var(--gold), #d97706);
+            color: var(--dark);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .admin-btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Full Screen Admin Modal */
+        .admin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .admin-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 15px;
+            padding: 25px;
+            width: 85%;
+            height: 85vh;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            color: white;
+            font-size: 1.6rem;
+        }
+
+        .close-modal {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: #dc2626;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            color: white;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        /* Daily Quote */
+        .daily-quote {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(217, 119, 6, 0.15));
+            border-left: 4px solid var(--gold);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-style: italic;
+            color: var(--gold);
+            text-align: center;
+            font-size: 0.9rem;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-bottom: 40px;
+        }
+
+        /* Payment Card */
+        .payment-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Compact Payment Toggle */
+        .payment-toggle {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(255,255,255,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 3px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        .toggle-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Form Styles */
+        .payment-form {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .payment-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Amount Input Groups */
+        .amount-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .amount-input-group .form-control {
+            flex: 1;
+        }
+
+        .currency {
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            min-width: 35px;
+        }
+
+        .minimum-info {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+            margin-bottom: 12px;
+            padding-left: 8px;
+            border-left: 2px solid var(--gold);
+        }
+
+        /* Payment Method Selection */
+        .payment-method-group {
+            margin: 15px 0;
+        }
+
+        .payment-method-options {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .method-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .method-btn.active {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .method-btn.mtn.active {
+            background: rgba(255, 204, 0, 0.15);
+            border-color: var(--mtn);
+            color: var(--mtn);
+        }
+
+        .method-btn.telecel.active {
+            background: rgba(0, 168, 89, 0.15);
+            border-color: var(--telecel);
+            color: var(--telecel);
+        }
+
+        .method-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Payment Instructions */
+        .payment-instructions {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 3px solid #3b82f6;
+            animation: fadeIn 0.5s ease;
+            font-size: 0.9rem;
+        }
+
+        .payment-instructions h4 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .instructions-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .instructions-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.4;
+            font-size: 0.85rem;
+        }
+
+        .instructions-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .account-details {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            font-size: 0.85rem;
+        }
+
+        .account-details p {
+            margin: 4px 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .account-details strong {
+            color: white;
+        }
+
+        /* Copy Reference Section */
+        .copy-reference-section {
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px dashed rgba(59, 130, 246, 0.3);
+        }
+
+        .reference-display {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .reference-display .form-control {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .copy-btn {
+            padding: 10px 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+
+        /* Transaction ID Input */
+        .transaction-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Submit Payment Button */
+        .pay-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 6px 12px rgba(30, 64, 175, 0.2);
+        }
+
+        .pay-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .pay-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Admin Panel Styles */
+        .login-form {
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+
+        .admin-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(30, 64, 175, 0.2);
+        }
+
+        .admin-btn.logout {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+
+        .admin-btn.export {
+            background: linear-gradient(135deg, var(--success), #059669);
+            margin: 15px 0 8px 0;
+        }
+
+        .admin-btn.filter {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            margin: 0;
+        }
+
+        .admin-btn.filter.active {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            border-color: transparent;
+        }
+
+        .admin-btn.approval-btn {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            margin: 10px 0;
+        }
+
+        /* Admin Tabs */
+        .admin-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .admin-tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .admin-tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 3px 8px rgba(30, 64, 175, 0.3);
+        }
+
+        .admin-tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            min-height: 0;
+        }
+
+        .admin-tab-content.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Time Period Filter */
+        .time-filter {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .time-filter .admin-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* Payment Records Container */
+        .payment-records {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .payment-records.active {
+            display: flex;
+        }
+
+        /* Scrollable Content Area */
+        .scrollable-content {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        /* Statistics Section */
+        .records-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+            .records-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 4px;
+        }
+
+        .stat-card p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* Detailed Breakdown */
+        .amount-breakdown {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-item span:first-child {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .breakdown-item span:last-child {
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Approval Section */
+        .pending-payments {
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .pending-payments h3 {
+            color: var(--warning);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .pending-count {
+            display: inline-block;
+            background: var(--warning);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            margin-left: 5px;
+        }
+
+        .pending-table-container {
+            overflow-x: auto;
+            margin-top: 12px;
+            flex: 1;
+            min-height: 200px;
+        }
+
+        .pending-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+            font-size: 0.85rem;
+        }
+
+        .pending-table th,
+        .pending-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pending-table th {
+            background: rgba(245, 158, 11, 0.2);
+            font-weight: 600;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .pending-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .approve-btn {
+            padding: 4px 8px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .approve-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .records-table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex: 1;
+            min-height: 300px;
+        }
+
+        .records-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+            font-size: 0.85rem;
+        }
+
+        .records-table th,
+        .records-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .records-table th {
+            background: rgba(30, 64, 175, 0.2);
+            font-weight: 600;
+            color: white;
+            position: sticky;
+            top: 0;
+            font-size: 0.8rem;
+        }
+
+        .records-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .payment-type {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .transportation {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .semester {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .others {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+            border: 1px solid var(--warning);
+        }
+
+        .status-approved {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            max-width: 280px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+
+        .toast.warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+        }
+
+        .toast.info {
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+
+        /* Popup Message */
+        .popup-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.95), rgba(59, 130, 246, 0.95));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            z-index: 3000;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .popup-message.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-message h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .popup-message p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .popup-close {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .popup-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            opacity: 0.8;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+        }
+
+        .bible-verse {
+            font-style: italic;
+            margin-top: 6px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .payment-card {
+                padding: 20px;
+            }
+            
+            .modal-content {
+                width: 98%;
+                padding: 15px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                max-height: 90vh;
+                min-height: 90vh;
+            }
+            
+            .payment-method-options {
+                flex-direction: column;
+            }
+            
+            .reference-display {
+                flex-direction: column;
+            }
+            
+            .copy-btn {
+                width: 100%;
+                padding: 10px;
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+            
+            .popup-message {
+                padding: 20px;
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .records-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .time-filter {
+                flex-direction: column;
+            }
+            
+            .time-filter .admin-btn {
+                width: 100%;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 8px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 30px 15px;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        /* Method Icon */
+        .method-icon {
+            font-size: 1rem;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        /* Success Animation */
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .success-animation {
+            animation: successPulse 0.5s ease;
+        }
+
+        /* Auto-lock Warning */
+        .lock-warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            animation: fadeIn 0.5s ease;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .lock-warning.show {
+            display: block;
+        }
+
+        /* Login Failed Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        /* Modal Overlay Close */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .modal-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Button -->
+    <div class="admin-toggle">
+        <button class="admin-btn-small" onclick="openAdminModal()">
+            🔑 Admin
+        </button>
+    </div>
+
+    <!-- Popup Message -->
+    <div class="popup-message" id="successPopup">
+        <h3>🎉 Payment Submitted!</h3>
+        <p id="popup-message-content">You have successfully contributed to Endtime Believers Campus Fellowship. Your payment is pending admin approval. Please contact the admin for approval status.</p>
+        <p style="font-style: italic; margin-top: 15px; color: var(--gold);">"God richly bless you"</p>
+        <button class="popup-close" onclick="closePopup()">OK</button>
+    </div>
+
+    <!-- Modal Overlay for clicking outside -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <!-- Full Screen Admin Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Admin Dashboard</h2>
+                <button class="close-modal" onclick="closeAdminModal()">×</button>
+            </div>
+            
+            <!-- Auto-lock Warning -->
+            <div id="lock-warning" class="lock-warning">
+                ⚠️ Session will expire in <span id="countdown">5:00</span> due to inactivity
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-section">
+                <div class="form-group">
+                    <label for="admin-username">Admin Username</label>
+                    <input type="text" id="admin-username" class="form-control" 
+                           placeholder="Enter admin username" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Admin Password</label>
+                    <input type="password" id="admin-password" class="form-control" 
+                           placeholder="Enter admin password" autocomplete="off">
+                </div>
+                <button class="admin-btn" onclick="adminLogin()">
+                    🔒 Login as Admin
+                </button>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="admin-panel" class="payment-records">
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" onclick="switchAdminTab('records')">
+                        📊 Records
+                    </button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('approval')">
+                        ✅ Approval
+                        <span id="pending-count-badge" class="pending-count">0</span>
+                    </button>
+                </div>
+
+                <!-- Records Tab -->
+                <div id="records-tab" class="admin-tab-content active">
+                    <!-- Time Period Filter -->
+                    <div class="time-filter">
+                        <button class="admin-btn filter active" data-period="all" onclick="filterByPeriod('all')">All</button>
+                        <button class="admin-btn filter" data-period="today" onclick="filterByPeriod('today')">Today</button>
+                        <button class="admin-btn filter" data-period="week" onclick="filterByPeriod('week')">Week</button>
+                        <button class="admin-btn filter" data-period="month" onclick="filterByPeriod('month')">Month</button>
+                        <button class="admin-btn filter" data-period="year" onclick="filterByPeriod('year')">Year</button>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="records-stats">
+                        <div class="stat-card">
+                            <h3>Total Payments</h3>
+                            <p id="total-payments">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Amount</h3>
+                            <p id="total-amount">GH₵ 0.00</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Transport</h3>
+                            <p id="transport-amount">GH₵ 0.00</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Semester</h3>
+                            <p id="semester-amount">GH₵ 0.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Breakdown -->
+                    <div class="amount-breakdown">
+                        <h3 style="margin-bottom: 12px; color: white; font-size: 1rem;">📈 Detailed Breakdown</h3>
+                        <div class="breakdown-item">
+                            <span>Total Transport:</span>
+                            <span id="breakdown-transport">GH₵ 0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Total Semester:</span>
+                            <span id="breakdown-semester">GH₵ 0.00</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Total Others:</span>
+                            <span id="breakdown-others">GH₵ 0.00</span>
+                        </div>
+                        <div class="breakdown-item" style="border-top: 2px solid rgba(255,255,255,0.2); margin-top: 6px; padding-top: 8px;">
+                            <span style="font-weight: 600;">GRAND TOTAL:</span>
+                            <span style="font-weight: 700; color: var(--gold);" id="breakdown-total">GH₵ 0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Export Button -->
+                    <button class="admin-btn export" onclick="exportToCSV()">
+                        📥 Export to Excel
+                    </button>
+
+                    <!-- Payment Records Table (Scrollable) -->
+                    <div class="records-table-container">
+                        <table class="records-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Purpose</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="records-table-body">
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        <div>📭 No approved payment records yet</div>
+                                        <small>Approved payments will appear here</small>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Approval Tab -->
+                <div id="approval-tab" class="admin-tab-content">
+                    <!-- Pending Payments Section -->
+                    <div class="pending-payments">
+                        <h3>⏳ Pending Payments <span id="pending-count" class="pending-count">0</span></h3>
+                        <div class="pending-table-container">
+                            <table class="pending-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Txn ID</th>
+                                        <th>Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pending-payments-body">
+                                    <tr>
+                                        <td colspan="7" class="empty-state">
+                                            <div>🎉 No pending payments</div>
+                                            <small>All payments are approved</small>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div style="display: flex; gap: 10px; margin-top: 15px; flex-shrink: 0;">
+                        <button class="admin-btn approval-btn" onclick="approveAllPending()">
+                            ✅ Approve All
+                        </button>
+                        <button class="admin-btn logout" onclick="adminLogout()">
+                            🚪 Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>✝️ Endtime Believers Campus Fellowship</h1>
+            <p>University of Mines and Technology (UMaT) - Payment Portal</p>
+            
+            <!-- Daily Quote -->
+            <div id="daily-quote" class="daily-quote">
+                <!-- Quote will be loaded by JavaScript -->
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Payment Section -->
+            <section class="payment-card">
+                <!-- Compact Payment Toggle -->
+                <div class="payment-toggle">
+                    <button class="toggle-btn active" data-target="transportation">🚌 Transport</button>
+                    <button class="toggle-btn" data-target="semester">📚 Semester</button>
+                    <button class="toggle-btn" data-target="others">🎁 Others</button>
+                </div>
+
+                <!-- Transportation Dues Form -->
+                <div id="transportation-form" class="payment-form active">
+                    <h2 style="color: #3b82f6; margin-bottom: 15px; font-size: 1.4rem;">
+                        🚌 Transportation Dues
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="transport-name">Full Name</label>
+                        <input type="text" id="transport-name" class="form-control" 
+                               placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transport-contact">Email or Phone Number for Confirmation</label>
+                        <input type="text" id="transport-contact" class="form-control" 
+                               placeholder="Enter email or phone number">
+                        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 6px;">
+                            📧 We'll send confirmation via email or SMS when your payment is approved
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transport-amount">Amount (Minimum GH₵ 10.00)</label>
+                        <div class="amount-input-group">
+                            <span class="currency">GH₵</span>
+                            <input type="number" id="transport-amount" class="form-control" 
+                                   placeholder="Enter amount" min="10" step="0.01" value="10">
+                        </div>
+                        <div class="minimum-info">Minimum amount: GH₵ 10.00</div>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div class="payment-method-group">
+                        <label>Select Payment Method</label>
+                        <div class="payment-method-options">
+                            <button class="method-btn mtn active" data-method="mtn">
+                                <span class="method-icon">📱</span> MTN
+                            </button>
+                            <button class="method-btn telecel" data-method="telecel">
+                                <span class="method-icon">📲</span> TELECEL
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Instructions -->
+                    <div id="payment-instructions" class="payment-instructions">
+                        <!-- Instructions will be loaded by JavaScript -->
+                    </div>
+
+                    <!-- Copy Reference Section -->
+                    <div class="copy-reference-section">
+                        <h4 style="color: white; margin-bottom: 10px; font-size: 1rem;">
+                            📋 Copy Payment Reference
+                        </h4>
+                        <div class="reference-display">
+                            <input type="text" id="transport-reference" class="form-control" 
+                                   placeholder="Generate reference by entering name" readonly>
+                            <button class="copy-btn" onclick="copyReference('transport')" 
+                                    id="transport-copy-btn">
+                                📋 Copy Reference
+                            </button>
+                        </div>
+                        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 8px;">
+                            ⚠️ Use this reference when making payment. It helps us identify your payment.
+                        </div>
+                    </div>
+
+                    <!-- Transaction ID Input -->
+                    <div class="transaction-section">
+                        <div class="form-group">
+                            <label for="transport-transaction-id">Transaction ID (Required)</label>
+                            <input type="text" id="transport-transaction-id" class="form-control" 
+                                   placeholder="Enter transaction ID from your payment">
+                            <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 6px;">
+                                🔍 Find this in your mobile money confirmation message
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-bottom: 10px; padding: 10px; background: rgba(245, 158, 11, 0.1); border-radius: 6px; border-left: 3px solid var(--warning);">
+                                <strong>ℹ️ IMPORTANT:</strong> Your payment will be <strong>PENDING</strong> until approved by admin. You'll receive confirmation <span id="transport-contact-type" style="font-weight: bold; color: var(--gold);">SMS or email</span> once approved.
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="pay-btn" onclick="processPayment('transportation')">
+                        💳 Submit Payment for Approval
+                    </button>
+                </div>
+
+                <!-- Semester Dues Form -->
+                <div id="semester-form" class="payment-form">
+                    <h2 style="color: #3b82f6; margin-bottom: 15px; font-size: 1.4rem;">
+                        📚 Semester Dues
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="semester-name">Full Name</label>
+                        <input type="text" id="semester-name" class="form-control" 
+                               placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="semester-contact">Email or Phone Number for Confirmation</label>
+                        <input type="text" id="semester-contact" class="form-control" 
+                               placeholder="Enter email or phone number">
+                        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 6px;">
+                            📧 We'll send confirmation via email or SMS when your payment is approved
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="semester-amount">Amount (Minimum GH₵ 30.00)</label>
+                        <div class="amount-input-group">
+                            <span class="currency">GH₵</span>
+                            <input type="number" id="semester-amount" class="form-control" 
+                                   placeholder="Enter amount" min="30" step="0.01" value="30">
+                        </div>
+                        <div class="minimum-info">Minimum amount: GH₵ 30.00</div>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div class="payment-method-group">
+                        <label>Select Payment Method</label>
+                        <div class="payment-method-options">
+                            <button class="method-btn mtn active" data-method="mtn">
+                                <span class="method-icon">📱</span> MTN
+                            </button>
+                            <button class="method-btn telecel" data-method="telecel">
+                                <span class="method-icon">📲</span> TELECEL
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Instructions -->
+                    <div id="payment-instructions-semester" class="payment-instructions">
+                        <!-- Instructions will be loaded by JavaScript -->
+                    </div>
+
+                    <!-- Copy Reference Section -->
+                    <div class="copy-reference-section">
+                        <h4 style="color: white; margin-bottom: 10px; font-size: 1rem;">
+                            📋 Copy Payment Reference
+                        </h4>
+                        <div class="reference-display">
+                            <input type="text" id="semester-reference" class="form-control" 
+                                   placeholder="Generate reference by entering name" readonly>
+                            <button class="copy-btn" onclick="copyReference('semester')" 
+                                    id="semester-copy-btn">
+                                📋 Copy Reference
+                            </button>
+                        </div>
+                        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 8px;">
+                            ⚠️ Use this reference when making payment. It helps us identify your payment.
+                        </div>
+                    </div>
+
+                    <!-- Transaction ID Input -->
+                    <div class="transaction-section">
+                        <div class="form-group">
+                            <label for="semester-transaction-id">Transaction ID (Required)</label>
+                            <input type="text" id="semester-transaction-id" class="form-control" 
+                                   placeholder="Enter transaction ID from your payment">
+                            <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 6px;">
+                                🔍 Find this in your mobile money confirmation message
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-bottom: 10px; padding: 10px; background: rgba(245, 158, 11, 0.1); border-radius: 6px; border-left: 3px solid var(--warning);">
+                                <strong>ℹ️ IMPORTANT:</strong> Your payment will be <strong>PENDING</strong> until approved by admin. You'll receive confirmation <span id="semester-contact-type" style="font-weight: bold; color: var(--gold);">SMS or email</span> once approved.
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="pay-btn" onclick="processPayment('semester')">
+                        💳 Submit Payment for Approval
+                    </button>
+                </div>
+
+                <!-- Others Form -->
+                <div id="others-form" class="payment-form">
+                    <h2 style="color: #3b82f6; margin-bottom: 15px; font-size: 1.4rem;">
+                        🎁 Other Payments
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="others-name">Full Name</label>
+                        <input type="text" id="others-name" class="form-control" 
+                               placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="others-contact">Email or Phone Number for Confirmation</label>
+                        <input type="text" id="others-contact" class="form-control" 
+                               placeholder="Enter email or phone number">
+                        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 6px;">
+                            📧 We'll send confirmation via email or SMS when your payment is approved
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="others-purpose">Payment Purpose (Optional)</label>
+                        <input type="text" id="others-purpose" class="form-control" 
+                               placeholder="e.g., Offering, Donation, Project, Seed, Thanksgiving">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="others-amount">Amount (Minimum GH₵ 1.00)</label>
+                        <div class="amount-input-group">
+                            <span class="currency">GH₵</span>
+                            <input type="number" id="others-amount" class="form-control" 
+                                   placeholder="Enter amount" min="1" step="0.01" value="1">
+                        </div>
+                        <div class="minimum-info">Minimum amount: GH₵ 1.00</div>
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div class="payment-method-group">
+                        <label>Select Payment Method</label>
+                        <div class="payment-method-options">
+                            <button class="method-btn mtn active" data-method="mtn">
+                                <span class="method-icon">📱</span> MTN
+                            </button>
+                            <button class="method-btn telecel" data-method="telecel">
+                                <span class="method-icon">📲</span> TELECEL
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Instructions -->
+                    <div id="payment-instructions-others" class="payment-instructions">
+                        <!-- Instructions will be loaded by JavaScript -->
+                    </div>
+
+                    <!-- Copy Reference Section -->
+                    <div class="copy-reference-section">
+                        <h4 style="color: white; margin-bottom: 10px; font-size: 1rem;">
+                            📋 Copy Payment Reference
+                        </h4>
+                        <div class="reference-display">
+                            <input type="text" id="others-reference" class="form-control" 
+                                   placeholder="Generate reference by entering name" readonly>
+                            <button class="copy-btn" onclick="copyReference('others')" 
+                                    id="others-copy-btn">
+                                📋 Copy Reference
+                            </button>
+                        </div>
+                        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 8px;">
+                            ⚠️ Use this reference when making payment. It helps us identify your payment.
+                        </div>
+                    </div>
+
+                    <!-- Transaction ID Input -->
+                    <div class="transaction-section">
+                        <div class="form-group">
+                            <label for="others-transaction-id">Transaction ID (Required)</label>
+                            <input type="text" id="others-transaction-id" class="form-control" 
+                                   placeholder="Enter transaction ID from your payment">
+                            <div style="font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 6px;">
+                                🔍 Find this in your mobile money confirmation message
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-bottom: 10px; padding: 10px; background: rgba(245, 158, 11, 0.1); border-radius: 6px; border-left: 3px solid var(--warning);">
+                                <strong>ℹ️ IMPORTANT:</strong> Your payment will be <strong>PENDING</strong> until approved by admin. You'll receive confirmation <span id="others-contact-type" style="font-weight: bold; color: var(--gold);">SMS or email</span> once approved.
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="pay-btn" onclick="processPayment('others')">
+                        💳 Submit Payment for Approval
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Endtime Believers Campus Fellowship - UMaT. All rights reserved.</p>
+            <p class="bible-verse">"Bring all the tithes into the storehouse... and see if I will not open for you the windows of heaven" - Malachi 3:10</p>
+        </footer>
+    </div>
+
+    <script>
+        // Store payment records in localStorage
+        const STORAGE_KEY = 'ebcf_payments_real';
+        const ADMIN_CREDENTIALS = {
+            username: 'endtime',
+            password: 'admin2026'
+        };
+        const DAILY_QUOTE_KEY = 'ebcf_daily_quote';
+        const ADMIN_SESSION_KEY = 'admin_session';
+        const AUTO_LOCK_TIME = 5 * 60 * 1000; // 5 minutes in milliseconds
+
+        // Daily quotes array (will rotate every 24 hours)
+        const DAILY_QUOTES = [
+            "God will supply all your needs according to His riches in glory. - Philippians 4:19",
+            "Bring all the tithes into the storehouse... and see if I will not open for you the windows of heaven. - Malachi 3:10",
+            "The Lord will open the heavens, the storehouse of his bounty, to send rain on your land in season. - Deuteronomy 28:12",
+            "Give, and it will be given to you. A good measure, pressed down, shaken together and running over. - Luke 6:38",
+            "The blessing of the Lord makes rich, and he adds no sorrow with it. - Proverbs 10:22",
+            "Honor the Lord with your wealth and with the firstfruits of all your produce. - Proverbs 3:9",
+            "And God is able to bless you abundantly, so that in all things at all times... you will abound in every good work. - 2 Corinthians 9:8",
+            "The generous will themselves be blessed, for they share their food with the poor. - Proverbs 22:9",
+            "Remember this: Whoever sows sparingly will also reap sparingly, and whoever sows generously will also reap generously. - 2 Corinthians 9:6",
+            "A generous person will prosper; whoever refreshes others will be refreshed. - Proverbs 11:25"
+        ];
+
+        // Payment method details
+        const PAYMENT_METHODS = {
+            mtn: {
+                name: "MTN Mobile Money",
+                accountName: "ERNEST ERIC ADAMS",
+                accountNumber: "0547121337",
+                instructions: [
+                    "Dial *170# on your MTN line",
+                    "Select option 6: 'Send Money'",
+                    "Select option 3: 'MoMo User'",
+                    "Enter account: 0547121337",
+                    "Enter the payment amount",
+                    "Enter reference (Copied from the platform)",
+                    "Enter your MoMo PIN",
+                    "AFTER A SUCCESSFUL TRANSACTION Copy the Transaction ID and CLICK on SUBMIT PAYMENT"
+                ]
+            },
+            telecel: {
+                name: "Telecel Cash",
+                accountName: "ERNEST ERIC ADAMS",
+                accountNumber: "0202745325",
+                instructions: [
+                    "Dial *110# on your Telecel line",
+                    "Select option 1: 'Send Money'",
+                    "Select option 1: 'To Telecel User'",
+                    "Enter account: 0202745325",
+                    "Enter the payment amount",
+                    "Enter reference (Copied from the platform)",
+                    "Enter your PIN",
+                    "AFTER A SUCCESSFUL TRANSACTION Copy the Transaction ID and CLICK on SUBMIT PAYMENT"
+                ]
+            }
+        };
+
+        // Global variables
+        let currentPeriod = 'all';
+        let inactivityTimer;
+        let countdownInterval;
+        let autoLockTime = AUTO_LOCK_TIME;
+
+        // Generate unique reference for each payment
+        function generateReference(type, name) {
+            const now = new Date();
+            const timestamp = now.getTime().toString().slice(-4);
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 3);
+            const typeCode = type === 'transportation' ? 'T' : type === 'semester' ? 'S' : 'O';
+            return `${typeCode}${initials}${timestamp}`;
+        }
+
+        // Initialize payment records if not exists (REAL SYSTEM - no demo data)
+        if (!localStorage.getItem(STORAGE_KEY)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+        }
+
+        // Set daily quote (changes every 24 hours)
+        function setDailyQuote() {
+            const quoteElement = document.getElementById('daily-quote');
+            if (!quoteElement) return;
+
+            const now = new Date();
+            const today = now.toDateString();
+            const storedQuote = JSON.parse(localStorage.getItem(DAILY_QUOTE_KEY) || 'null');
+            
+            let quoteIndex;
+            
+            if (storedQuote && storedQuote.date === today) {
+                quoteIndex = storedQuote.index;
+            } else {
+                quoteIndex = storedQuote ? (storedQuote.index + 1) % DAILY_QUOTES.length : 
+                                          Math.floor(Math.random() * DAILY_QUOTES.length);
+                
+                localStorage.setItem(DAILY_QUOTE_KEY, JSON.stringify({
+                    date: today,
+                    index: quoteIndex
+                }));
+            }
+            
+            quoteElement.textContent = DAILY_QUOTES[quoteIndex];
+        }
+
+        // Initialize payment method selection
+        function initializePaymentMethods() {
+            // Function to update payment instructions
+            function updateInstructions(method, formId = '') {
+                const methodDetails = PAYMENT_METHODS[method];
+                const instructionsDiv = document.getElementById(`payment-instructions${formId}`);
+                
+                if (!instructionsDiv) return;
+                
+                instructionsDiv.innerHTML = `
+                    <h4>📋 ${methodDetails.name} Payment Instructions</h4>
+                    <div class="account-details">
+                        <p><strong>Account Name:</strong> ${methodDetails.accountName}</p>
+                        <p><strong>Account Number:</strong> ${methodDetails.accountNumber}</p>
+                    </div>
+                    <ol class="instructions-list">
+                        ${methodDetails.instructions.map(instruction => 
+                            `<li>${instruction}</li>`
+                        ).join('')}
+                    </ol>
+                `;
+            }
+            
+            // Add click events to all method buttons
+            document.querySelectorAll('.method-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const method = this.dataset.method;
+                    const formId = this.closest('.payment-form').id.replace('-form', '');
+                    
+                    // Remove active class from all buttons in this form
+                    this.closest('.payment-method-options').querySelectorAll('.method-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update instructions
+                    updateInstructions(method, formId === 'transportation' ? '' : 
+                                                formId === 'semester' ? '-semester' : '-others');
+                });
+            });
+            
+            // Initialize instructions for all forms
+            updateInstructions('mtn', '');
+            updateInstructions('mtn', '-semester');
+            updateInstructions('mtn', '-others');
+        }
+
+        // Generate and update references when name changes
+        function setupReferenceGeneration() {
+            const nameInputs = ['transport-name', 'semester-name', 'others-name'];
+            
+            nameInputs.forEach(inputId => {
+                const input = document.getElementById(inputId);
+                if (input) {
+                    input.addEventListener('input', function() {
+                        const type = inputId.replace('-name', '');
+                        const referenceField = document.getElementById(`${type}-reference`);
+                        if (referenceField && this.value.trim()) {
+                            referenceField.value = generateReference(type, this.value.trim());
+                        } else if (referenceField) {
+                            referenceField.value = '';
+                        }
+                    });
+                }
+            });
+        }
+
+        // Setup contact input validation and dynamic message
+        function setupContactValidation() {
+            const contactInputs = ['transport-contact', 'semester-contact', 'others-contact'];
+            
+            contactInputs.forEach(inputId => {
+                const input = document.getElementById(inputId);
+                if (input) {
+                    input.addEventListener('input', function() {
+                        updateConfirmationMessage(inputId);
+                    });
+                    
+                    input.addEventListener('blur', function() {
+                        validateContactInput(this);
+                    });
+                }
+            });
+        }
+
+        // Update confirmation message based on contact type
+        function updateConfirmationMessage(inputId) {
+            const type = inputId.replace('-contact', '');
+            const contactInput = document.getElementById(inputId);
+            const contactTypeSpan = document.getElementById(`${type}-contact-type`);
+            
+            if (!contactInput || !contactTypeSpan) return;
+            
+            const contactValue = contactInput.value.trim();
+            
+            if (contactValue.includes('@')) {
+                contactTypeSpan.textContent = 'email';
+            } else if (contactValue.match(/^\d+$/)) {
+                contactTypeSpan.textContent = 'SMS';
+            } else {
+                contactTypeSpan.textContent = 'SMS or email';
+            }
+        }
+
+        // Validate contact input
+        function validateContactInput(input) {
+            const value = input.value.trim();
+            const isEmail = value.includes('@') && value.includes('.');
+            const isPhone = /^\d{10,15}$/.test(value.replace(/\D/g, ''));
+            
+            if (value && !isEmail && !isPhone) {
+                showToast('⚠️ Please enter a valid email or phone number', 'warning');
+                input.style.borderColor = 'var(--warning)';
+                return false;
+            } else {
+                input.style.borderColor = '';
+                return true;
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setDailyQuote();
+            initializePaymentMethods();
+            setupReferenceGeneration();
+            setupContactValidation();
+            
+            // Amount validation
+            document.getElementById('transport-amount').addEventListener('input', validateTransportAmount);
+            document.getElementById('semester-amount').addEventListener('input', validateSemesterAmount);
+            document.getElementById('others-amount').addEventListener('input', validateOthersAmount);
+
+            // Toggle between payment forms
+            document.querySelectorAll('.toggle-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+                    document.querySelectorAll('.payment-form').forEach(form => form.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    const targetForm = document.getElementById(this.dataset.target + '-form');
+                    targetForm.classList.add('active');
+                    
+                    resetCopyButtons();
+                });
+            });
+
+            // Check if admin is already logged in
+            checkAdminSession();
+            
+            // Setup auto-lock listeners for admin panel
+            setupAutoLockListeners();
+            
+            // Setup overlay click to close admin modal
+            setupOverlayClose();
+        });
+
+        // Setup overlay click to close admin modal
+        function setupOverlayClose() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.addEventListener('click', function() {
+                closeAdminModal();
+            });
+        }
+
+        // Validation functions
+        function validateTransportAmount() {
+            const amount = parseFloat(this.value) || 10;
+            this.style.borderColor = amount < 10 ? 'var(--danger)' : '';
+            return amount >= 10;
+        }
+
+        function validateSemesterAmount() {
+            const amount = parseFloat(this.value) || 30;
+            this.style.borderColor = amount < 30 ? 'var(--danger)' : '';
+            return amount >= 30;
+        }
+
+        function validateOthersAmount() {
+            const amount = parseFloat(this.value) || 1;
+            this.style.borderColor = amount < 1 ? 'var(--danger)' : '';
+            return amount >= 1;
+        }
+
+        // Check if admin is already logged in (with session timeout check)
+        function checkAdminSession() {
+            const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || 'null');
+            
+            if (session && session.expires > Date.now()) {
+                // Session is valid
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('admin-panel').classList.add('active');
+                loadPaymentRecords('all');
+                loadPendingPayments();
+                startAutoLockTimer();
+            } else {
+                // Session expired or doesn't exist
+                localStorage.removeItem(ADMIN_SESSION_KEY);
+            }
+        }
+
+        // Get current payment method for a form
+        function getCurrentPaymentMethod(formId = '') {
+            const activeBtn = document.querySelector(`#${formId}-form .method-btn.active`);
+            return activeBtn ? activeBtn.dataset.method : 'mtn';
+        }
+
+        // Copy reference to clipboard
+        function copyReference(type) {
+            const referenceField = document.getElementById(`${type}-reference`);
+            const copyBtn = document.getElementById(`${type}-copy-btn`);
+            const nameField = document.getElementById(`${type}-name`);
+            
+            if (!referenceField.value) {
+                showToast('Please enter your name first to generate reference', 'warning');
+                nameField.focus();
+                return;
+            }
+            
+            navigator.clipboard.writeText(referenceField.value).then(() => {
+                copyBtn.textContent = '✅ Copied!';
+                copyBtn.classList.add('copied');
+                copyBtn.classList.add('success-animation');
+                
+                showToast(`Reference "${referenceField.value}" copied to clipboard!`, 'info');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 Copy Reference';
+                    copyBtn.classList.remove('copied');
+                    copyBtn.classList.remove('success-animation');
+                }, 2000);
+            }).catch(err => {
+                showToast('Failed to copy reference', 'error');
+                console.error('Copy failed:', err);
+            });
+        }
+
+        // Reset all copy buttons
+        function resetCopyButtons() {
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.textContent = '📋 Copy Reference';
+                btn.classList.remove('copied');
+                btn.classList.remove('success-animation');
+            });
+        }
+
+        // Show customized success popup
+        function showSuccessPopup(payment) {
+            const popup = document.getElementById('successPopup');
+            const popupTitle = popup.querySelector('h3');
+            const popupMessage = document.getElementById('popup-message-content');
+            const contactType = payment.contactType === 'email' ? 'email' : 'SMS';
+            
+            popupTitle.textContent = '🎉 Payment Submitted Successfully!';
+            popupMessage.innerHTML = `
+                Thank you, <strong>${payment.name}</strong>!<br><br>
+                Your <strong>${payment.type.charAt(0).toUpperCase() + payment.type.slice(1)}</strong> payment of <strong>GH₵ ${payment.amount.toFixed(2)}</strong> has been submitted for approval.<br><br>
+                <strong>Reference:</strong> ${payment.reference}<br>
+                <strong>Transaction ID:</strong> ${payment.transactionId}<br><br>
+                You will receive a confirmation ${contactType} at <strong>${payment.contact}</strong> once the admin approves your payment.
+            `;
+            
+            popup.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close popup message
+        function closePopup() {
+            const popup = document.getElementById('successPopup');
+            popup.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Process payment with enhanced validation
+        function processPayment(type) {
+            // Get form values
+            const nameInput = document.getElementById(`${type}-name`);
+            const contactInput = document.getElementById(`${type}-contact`);
+            const amountInput = document.getElementById(`${type}-amount`);
+            const transactionInput = document.getElementById(`${type}-transaction-id`);
+            const referenceInput = document.getElementById(`${type}-reference`);
+            
+            const name = nameInput.value.trim();
+            const contact = contactInput.value.trim();
+            const amount = parseFloat(amountInput.value) || (type === 'transportation' ? 10 : type === 'semester' ? 30 : 1);
+            const transactionId = transactionInput.value.trim();
+            const reference = referenceInput.value;
+            let purpose = '';
+            
+            if (type === 'others') {
+                purpose = document.getElementById('others-purpose').value.trim();
+            }
+            
+            // Validation
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (!name) {
+                errorMessage = 'Please enter your full name';
+                nameInput.focus();
+                isValid = false;
+            } else if (!contact) {
+                errorMessage = 'Please enter your email or phone number for confirmation';
+                contactInput.focus();
+                isValid = false;
+            } else if (!validateContactInput(contactInput)) {
+                errorMessage = 'Please enter a valid email or phone number';
+                isValid = false;
+            } else if (!reference) {
+                errorMessage = 'Please generate a payment reference by entering your name';
+                isValid = false;
+            } else if (!transactionId) {
+                errorMessage = 'Transaction ID is required. Please enter the Transaction ID from your mobile money confirmation.';
+                transactionInput.focus();
+                isValid = false;
+            } else if (type === 'transportation' && !validateTransportAmount.call({value: amount})) {
+                errorMessage = 'Minimum amount for transportation is GH₵ 10.00';
+                amountInput.focus();
+                isValid = false;
+            } else if (type === 'semester' && !validateSemesterAmount.call({value: amount})) {
+                errorMessage = 'Minimum amount for semester is GH₵ 30.00';
+                amountInput.focus();
+                isValid = false;
+            } else if (type === 'others' && !validateOthersAmount.call({value: amount})) {
+                errorMessage = 'Minimum amount for others is GH₵ 1.00';
+                amountInput.focus();
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                showToast(`❌ ${errorMessage}`, 'error');
+                return;
+            }
+
+            // Get selected payment method
+            const formId = type === 'transportation' ? '' : 
+                          type === 'semester' ? '-semester' : '-others';
+            const paymentMethod = getCurrentPaymentMethod(type);
+
+            // Determine contact type
+            const contactType = contact.includes('@') ? 'email' : 'sms';
+
+            // Create payment record
+            const now = new Date();
+            const payment = {
+                id: Date.now(),
+                name: name,
+                contact: contact,
+                contactType: contactType,
+                type: type,
+                purpose: purpose || (type.charAt(0).toUpperCase() + type.slice(1) + ' Dues'),
+                amount: amount,
+                method: paymentMethod.toUpperCase(),
+                reference: reference,
+                transactionId: transactionId,
+                status: 'pending',
+                date: now.toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                }),
+                time: now.toLocaleTimeString('en-GB', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }),
+                timestamp: now.getTime(),
+                fullDate: now.toLocaleString('en-GB', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                })
+            };
+
+            // Save to localStorage
+            const payments = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            payments.push(payment);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payments));
+
+            // Reset form
+            resetForm(type);
+
+            // Show success popup with specific details
+            showSuccessPopup(payment);
+            
+            // Show toast notification
+            showToast(`✅ ${type.charAt(0).toUpperCase() + type.slice(1)} payment submitted for approval!`, 'success');
+            
+            // Update admin panel if logged in
+            if (document.getElementById('admin-panel').classList.contains('active')) {
+                updatePendingCount();
+                if (document.getElementById('approval-tab').classList.contains('active')) {
+                    loadPendingPayments();
+                }
+            }
+        }
+
+        // Reset form after submission
+        function resetForm(type) {
+            document.getElementById(`${type}-name`).value = '';
+            document.getElementById(`${type}-contact`).value = '';
+            document.getElementById(`${type}-reference`).value = '';
+            document.getElementById(`${type}-transaction-id`).value = '';
+            
+            if (type === 'transportation') {
+                document.getElementById('transport-amount').value = '10';
+            } else if (type === 'semester') {
+                document.getElementById('semester-amount').value = '30';
+            } else if (type === 'others') {
+                document.getElementById('others-amount').value = '1';
+                document.getElementById('others-purpose').value = '';
+            }
+            
+            resetCopyButtons();
+        }
+
+        // Admin modal functions
+        function openAdminModal() {
+            const modal = document.getElementById('adminModal');
+            const overlay = document.getElementById('modalOverlay');
+            modal.classList.add('active');
+            overlay.classList.add('active');
+            document.getElementById('admin-username').focus();
+            document.body.style.overflow = 'hidden';
+            
+            // Clear any existing timers
+            stopAutoLockTimer();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            const overlay = document.getElementById('modalOverlay');
+            modal.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Auto-lock when modal is closed
+            autoLogout();
+            
+            // Reset login form
+            document.getElementById('admin-username').value = '';
+            document.getElementById('admin-password').value = '';
+        }
+
+        // Switch admin tabs
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`button[onclick="switchAdminTab('${tab}')"]`).classList.add('active');
+            
+            document.querySelectorAll('.admin-tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tab}-tab`).classList.add('active');
+            
+            if (tab === 'records') {
+                loadPaymentRecords(currentPeriod || 'all');
+            } else if (tab === 'approval') {
+                loadPendingPayments();
+            }
+            
+            // Reset auto-lock timer on tab switch
+            resetAutoLockTimer();
+        }
+
+        // Admin login with username and password
+        function adminLogin() {
+            const username = document.getElementById('admin-username').value.trim();
+            const password = document.getElementById('admin-password').value;
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                // Successful login
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('admin-panel').classList.add('active');
+                
+                // Set session with 5-minute expiry
+                const session = {
+                    username: username,
+                    expires: Date.now() + AUTO_LOCK_TIME
+                };
+                localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify(session));
+                
+                // Load data
+                loadPaymentRecords('all');
+                loadPendingPayments();
+                
+                // Start auto-lock timer
+                startAutoLockTimer();
+                
+                showToast('✅ Admin login successful. Auto-lock in 5 minutes.', 'success');
+            } else {
+                // Failed login
+                showToast('❌ Invalid username or password', 'error');
+                document.getElementById('admin-username').classList.add('shake');
+                document.getElementById('admin-password').classList.add('shake');
+                
+                setTimeout(() => {
+                    document.getElementById('admin-username').classList.remove('shake');
+                    document.getElementById('admin-password').classList.remove('shake');
+                }, 500);
+                
+                document.getElementById('admin-password').value = '';
+                document.getElementById('admin-password').focus();
+            }
+        }
+
+        // Admin logout
+        function adminLogout() {
+            document.getElementById('login-section').style.display = 'block';
+            document.getElementById('admin-panel').classList.remove('active');
+            document.getElementById('admin-username').value = '';
+            document.getElementById('admin-password').value = '';
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+            stopAutoLockTimer();
+            showToast('🚪 Logged out successfully', 'info');
+        }
+
+        // Auto-lock functions
+        function setupAutoLockListeners() {
+            const modal = document.getElementById('adminModal');
+            const events = ['mousemove', 'mousedown', 'keypress', 'scroll', 'touchstart'];
+            
+            events.forEach(event => {
+                modal.addEventListener(event, resetAutoLockTimer);
+            });
+        }
+
+        function startAutoLockTimer() {
+            stopAutoLockTimer();
+            
+            autoLockTime = AUTO_LOCK_TIME;
+            updateLockWarning(true);
+            
+            // Start countdown
+            countdownInterval = setInterval(() => {
+                autoLockTime -= 1000;
+                updateCountdownDisplay();
+                
+                if (autoLockTime <= 0) {
+                    autoLogout();
+                }
+            }, 1000);
+            
+            // Main timer
+            inactivityTimer = setTimeout(autoLogout, AUTO_LOCK_TIME);
+        }
+
+        function resetAutoLockTimer() {
+            if (inactivityTimer) {
+                clearTimeout(inactivityTimer);
+                clearInterval(countdownInterval);
+                startAutoLockTimer();
+            }
+        }
+
+        function stopAutoLockTimer() {
+            if (inactivityTimer) {
+                clearTimeout(inactivityTimer);
+                clearInterval(countdownInterval);
+            }
+            updateLockWarning(false);
+        }
+
+        function updateCountdownDisplay() {
+            const minutes = Math.floor(autoLockTime / 60000);
+            const seconds = Math.floor((autoLockTime % 60000) / 1000);
+            const countdownElement = document.getElementById('countdown');
+            if (countdownElement) {
+                countdownElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        function updateLockWarning(show) {
+            const warningElement = document.getElementById('lock-warning');
+            if (warningElement) {
+                warningElement.style.display = show ? 'block' : 'none';
+            }
+        }
+
+        function autoLogout() {
+            showToast('⚠️ Session expired due to inactivity. Please login again.', 'warning');
+            adminLogout();
+        }
+
+        // Time period filter
+        function filterByPeriod(period) {
+            currentPeriod = period;
+            
+            document.querySelectorAll('.admin-btn.filter').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.period === period) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            loadPaymentRecords(period);
+            resetAutoLockTimer();
+        }
+
+        // Get filtered payments by time period
+        function getPaymentsByPeriod(payments, period) {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            
+            return payments.filter(payment => {
+                const paymentDate = new Date(payment.timestamp);
+                
+                switch(period) {
+                    case 'today':
+                        return paymentDate >= today;
+                    case 'week':
+                        const weekAgo = new Date(today);
+                        weekAgo.setDate(weekAgo.getDate() - 7);
+                        return paymentDate >= weekAgo;
+                    case 'month':
+                        const monthAgo = new Date(today);
+                        monthAgo.setMonth(monthAgo.getMonth() - 1);
+                        return paymentDate >= monthAgo;
+                    case 'year':
+                        const yearAgo = new Date(today);
+                        yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+                        return paymentDate >= yearAgo;
+                    default:
+                        return true;
+                }
+            });
+        }
+
+        // Load payment records with period filter (only approved payments)
+        function loadPaymentRecords(period = 'all') {
+            const allPayments = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            const approvedPayments = allPayments.filter(p => p.status === 'approved');
+            const filteredPayments = getPaymentsByPeriod(approvedPayments, period);
+            const tableBody = document.getElementById('records-table-body');
+            
+            tableBody.innerHTML = '';
+            
+            let totalPayments = 0;
+            let totalAmount = 0;
+            let transportAmount = 0;
+            let semesterAmount = 0;
+            let othersAmount = 0;
+            
+            filteredPayments.sort((a, b) => b.timestamp - a.timestamp);
+            
+            if (filteredPayments.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.innerHTML = `
+                    <td colspan="7" class="empty-state">
+                        <div>📭 No approved payment records</div>
+                        <small>Approved payments will appear here</small>
+                    </td>
+                `;
+                tableBody.appendChild(emptyRow);
+            } else {
+                filteredPayments.forEach(payment => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td style="font-weight: 500;">${payment.name}</td>
+                        <td>
+                            <span class="payment-type ${payment.type}">
+                                ${payment.type.charAt(0).toUpperCase() + payment.type.slice(1)}
+                            </span>
+                        </td>
+                        <td>${payment.purpose}</td>
+                        <td style="font-weight: 600;">GH₵ ${payment.amount.toFixed(2)}</td>
+                        <td>
+                            <span style="color: ${payment.method === 'MTN' ? '#ffcc00' : '#00a859'}; 
+                                  font-weight: 600; font-size: 0.8rem;">
+                                ${payment.method}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-approved">
+                                ✅ APPROVED
+                            </span>
+                        </td>
+                        <td>${payment.date}</td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                    
+                    totalPayments++;
+                    totalAmount += payment.amount;
+                    
+                    if (payment.type === 'transportation') {
+                        transportAmount += payment.amount;
+                    } else if (payment.type === 'semester') {
+                        semesterAmount += payment.amount;
+                    } else if (payment.type === 'others') {
+                        othersAmount += payment.amount;
+                    }
+                });
+            }
+            
+            document.getElementById('total-payments').textContent = totalPayments;
+            document.getElementById('total-amount').textContent = `GH₵ ${totalAmount.toFixed(2)}`;
+            document.getElementById('transport-amount').textContent = `GH₵ ${transportAmount.toFixed(2)}`;
+            document.getElementById('semester-amount').textContent = `GH₵ ${semesterAmount.toFixed(2)}`;
+            
+            document.getElementById('breakdown-transport').textContent = `GH₵ ${transportAmount.toFixed(2)}`;
+            document.getElementById('breakdown-semester').textContent = `GH₵ ${semesterAmount.toFixed(2)}`;
+            document.getElementById('breakdown-others').textContent = `GH₵ ${othersAmount.toFixed(2)}`;
+            document.getElementById('breakdown-total').textContent = `GH₵ ${totalAmount.toFixed(2)}`;
+            
+            resetAutoLockTimer();
+        }
+
+        // Load pending payments
+        function loadPendingPayments() {
+            const allPayments = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            const pendingPayments = allPayments.filter(p => p.status === 'pending');
+            const tableBody = document.getElementById('pending-payments-body');
+            
+            tableBody.innerHTML = '';
+            
+            pendingPayments.sort((a, b) => a.timestamp - b.timestamp);
+            
+            if (pendingPayments.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.innerHTML = `
+                    <td colspan="7" class="empty-state">
+                        <div>🎉 No pending payments</div>
+                        <small>All payments are approved</small>
+                    </td>
+                `;
+                tableBody.appendChild(emptyRow);
+            } else {
+                pendingPayments.forEach(payment => {
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td style="font-weight: 500;">${payment.name}</td>
+                        <td>
+                            <span class="payment-type ${payment.type}">
+                                ${payment.type.charAt(0).toUpperCase() + payment.type.slice(1)}
+                            </span>
+                        </td>
+                        <td style="font-weight: 600;">GH₵ ${payment.amount.toFixed(2)}</td>
+                        <td>
+                            <span style="color: ${payment.method === 'MTN' ? '#ffcc00' : '#00a859'}; 
+                                  font-weight: 600;">
+                                ${payment.method}
+                            </span>
+                        </td>
+                        <td><code style="font-size: 0.8rem;">${payment.transactionId}</code></td>
+                        <td>${payment.date}</td>
+                        <td>
+                            <button class="approve-btn" onclick="approvePayment('${payment.id}')">
+                                ✅ Approve
+                            </button>
+                        </td>
+                    `;
+                    
+                    tableBody.appendChild(row);
+                });
+            }
+            
+            updatePendingCount();
+            resetAutoLockTimer();
+        }
+
+        // Update pending count badge
+        function updatePendingCount() {
+            const allPayments = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            const pendingCount = allPayments.filter(p => p.status === 'pending').length;
+            
+            document.getElementById('pending-count').textContent = pendingCount;
+            document.getElementById('pending-count-badge').textContent = pendingCount;
+            
+            const badge = document.getElementById('pending-count-badge');
+            badge.style.background = pendingCount > 0 ? 'var(--warning)' : 'var(--success)';
+        }
+
+        // Approve a single payment
+        function approvePayment(paymentId) {
+            const payments = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            const paymentIndex = payments.findIndex(p => p.id == paymentId);
+            
+            if (paymentIndex !== -1) {
+                payments[paymentIndex].status = 'approved';
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payments));
+                
+                loadPendingPayments();
+                loadPaymentRecords(currentPeriod || 'all');
+                updatePendingCount();
+                
+                showToast(`✅ Payment approved successfully!`);
+                resetAutoLockTimer();
+            }
+        }
+
+        // Approve all pending payments
+        function approveAllPending() {
+            const payments = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            let approvedCount = 0;
+            
+            payments.forEach(payment => {
+                if (payment.status === 'pending') {
+                    payment.status = 'approved';
+                    approvedCount++;
+                }
+            });
+            
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payments));
+            
+            loadPendingPayments();
+            loadPaymentRecords(currentPeriod || 'all');
+            updatePendingCount();
+            
+            if (approvedCount > 0) {
+                showToast(`✅ ${approvedCount} payments approved successfully!`);
+            } else {
+                showToast('No pending payments to approve', 'warning');
+            }
+            
+            resetAutoLockTimer();
+        }
+
+        // Export to CSV
+        function exportToCSV() {
+            const payments = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            
+            if (payments.length === 0) {
+                showToast('❌ No payment records to export', 'error');
+                return;
+            }
+            
+            let csv = 'Name,Contact,Contact Type,Type,Purpose,Amount,Payment Method,Reference,Transaction ID,Status,Date,Time\n';
+            
+            payments.forEach(payment => {
+                csv += `"${payment.name}","${payment.contact}","${payment.contactType}","${payment.type}","${payment.purpose}","GH₵ ${payment.amount.toFixed(2)}","${payment.method}","${payment.reference}","${payment.transactionId}","${payment.status}","${payment.date}","${payment.time}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `EBCF-Payments-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showToast('✅ Payment records exported successfully!');
+            resetAutoLockTimer();
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast';
+            
+            if (type === 'error') {
+                toast.classList.add('error');
+            } else if (type === 'warning') {
+                toast.classList.add('warning');
+            } else if (type === 'info') {
+                toast.classList.add('info');
+            } else if (type === 'success') {
+                toast.classList.add('success');
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('adminModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAdminModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAdminModal();
+            }
+        });
+
+        // Auto-format currency inputs
+        document.getElementById('transport-amount').addEventListener('blur', function() {
+            const value = parseFloat(this.value);
+            if (!isNaN(value) && value >= 10) {
+                this.value = value.toFixed(2);
+            }
+        });
+
+        document.getElementById('semester-amount').addEventListener('blur', function() {
+            const value = parseFloat(this.value);
+            if (!isNaN(value) && value >= 30) {
+                this.value = value.toFixed(2);
+            }
+        });
+
+        document.getElementById('others-amount').addEventListener('blur', function() {
+            const value = parseFloat(this.value);
+            if (!isNaN(value) && value >= 1) {
+                this.value = value.toFixed(2);
+            }
+        });
+    </script>
+</body>
+</html>
